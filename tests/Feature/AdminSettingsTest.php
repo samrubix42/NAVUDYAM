@@ -108,3 +108,25 @@ test('setting model helper methods function correctly', function () {
         ->and($all['key2'])->toBe('val2');
 });
 
+test('public pages show contact details from settings', function () {
+    Setting::setMany([
+        'phone' => '+91 98765 43210',
+        'email' => 'hello@example.org',
+        'address' => 'Civil Lines, Nagpur, MH',
+    ]);
+
+    $this->get(route('contact'))
+        ->assertOk()
+        ->assertDontSee('+91 98765 43210')
+        ->assertSee('mailto:hello@example.org', false)
+        ->assertSee('Civil Lines, Nagpur, MH')
+        ->assertDontSee('+91 712 255 0192');
+});
+
+test('updating a setting refreshes cached contact details', function () {
+    Setting::set('email', 'old@example.org');
+    expect(Setting::contactDetails()['email'])->toBe('old@example.org');
+
+    Setting::set('email', 'new@example.org');
+    expect(Setting::contactDetails()['email'])->toBe('new@example.org');
+});

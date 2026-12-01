@@ -27,3 +27,10 @@ test('authenticated user can access admin dashboard', function () {
     $response->assertSee('Dashboard');
     $response->assertSee('Total Inquiries');
 });
+
+test('login form is not prefilled with credentials', function () {
+    Livewire\Livewire::test('auth::login')
+        ->assertSet('email', '')
+        ->assertSet('password', '')
+        ->assertDontSee('Pre-filled Admin Login');
+});

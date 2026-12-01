@@ -25,26 +25,28 @@
     <!-- Verified Contact Info Cards -->
     <section class="bg-[#FAF8F5] py-12 border-b border-amber-100/70">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
 
+                {{-- Phone number hidden for now
                 <!-- Phone -->
-                <a href="tel:+917122550192"
+                <a href="{{ $this->contact['phone_href'] ?? '#' }}"
                    class="group bg-white rounded-3xl p-6 border border-amber-100/60 shadow-xs text-center hover:shadow-md hover:-translate-y-0.5 transition-all duration-300">
                     <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center mx-auto mb-4">
                         <i class="ri-phone-line text-2xl text-amber-800"></i>
                     </div>
                     <h3 class="font-bold text-navy-950 text-sm mb-1 font-heading">Call Us</h3>
-                    <p class="text-xs text-slate-500">+91 712 255 0192</p>
+                    <p class="text-xs text-slate-500">{{ $this->contact['phone'] ?? '—' }}</p>
                 </a>
+                --}}
 
                 <!-- Email -->
-                <a href="mailto:contact@navudyam.org"
+                <a href="{{ $this->contact['email'] ? 'mailto:'.$this->contact['email'] : '#' }}"
                    class="group bg-white rounded-3xl p-6 border border-emerald-100/60 shadow-xs text-center hover:shadow-md hover:-translate-y-0.5 transition-all duration-300">
                     <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center mx-auto mb-4">
                         <i class="ri-mail-line text-2xl text-emerald-800"></i>
                     </div>
                     <h3 class="font-bold text-navy-950 text-sm mb-1 font-heading">Email Us</h3>
-                    <p class="text-xs text-slate-500">contact@navudyam.org</p>
+                    <p class="text-xs text-slate-500">{{ $this->contact['email'] ?? '—' }}</p>
                 </a>
 
                 <!-- Location -->
@@ -53,7 +55,7 @@
                         <i class="ri-map-pin-2-line text-2xl text-sky-800"></i>
                     </div>
                     <h3 class="font-bold text-navy-950 text-sm mb-1 font-heading">Headquarters</h3>
-                    <p class="text-xs text-slate-500">Wardha, Maharashtra, India</p>
+                    <p class="text-xs text-slate-500">{{ $this->contact['address'] ?? '—' }}</p>
                 </div>
 
                 <!-- Office Hours -->
@@ -180,21 +182,21 @@
                         <h3 class="text-xl font-bold font-heading tracking-tight">Direct Information</h3>
                         
                         <ul class="space-y-4 text-sm">
+                            {{-- Phone number hidden for now
                             <li class="flex items-start gap-3">
                                 <i class="ri-phone-line text-logo-yellow text-lg shrink-0 mt-0.5"></i>
                                 <div>
                                     <p class="font-semibold text-white text-sm">Phone</p>
-                                    <a href="tel:+917122550192" class="text-slate-300 text-xs hover:text-amber-400 transition-colors">+91 712 255 0192</a>
+                                    <a href="{{ $this->contact['phone_href'] ?? '#' }}" class="text-slate-300 text-xs hover:text-amber-400 transition-colors">{{ $this->contact['phone'] ?? '—' }}</a>
                                 </div>
                             </li>
+                            --}}
 
                             <li class="flex items-start gap-3">
                                 <i class="ri-mail-line text-logo-yellow text-lg shrink-0 mt-0.5"></i>
                                 <div>
                                     <p class="font-semibold text-white text-sm">Email Inquiries</p>
-                                    <a href="mailto:contact@navudyam.org" class="text-slate-300 text-xs hover:text-amber-400 transition-colors">contact@navudyam.org</a>
-                                    <br />
-                                    <a href="mailto:connect@navudyam.org" class="text-slate-300 text-xs hover:text-amber-400 transition-colors">connect@navudyam.org</a>
+                                    <a href="{{ $this->contact['email'] ? 'mailto:'.$this->contact['email'] : '#' }}" class="text-slate-300 text-xs hover:text-amber-400 transition-colors">{{ $this->contact['email'] ?? '—' }}</a>
                                 </div>
                             </li>
 
@@ -202,7 +204,7 @@
                                 <i class="ri-map-pin-2-line text-logo-yellow text-lg shrink-0 mt-0.5"></i>
                                 <div>
                                     <p class="font-semibold text-white text-sm">Location</p>
-                                    <p class="text-slate-300 text-xs leading-relaxed">Wardha, Maharashtra, India</p>
+                                    <p class="text-slate-300 text-xs leading-relaxed">{{ $this->contact['address'] ?? '—' }}</p>
                                 </div>
                             </li>
                         </ul>
@@ -245,7 +247,7 @@
             </div>
 
             <div class="rounded-3xl overflow-hidden border border-amber-100/60 shadow-sm bg-white">
-                <iframe src="https://maps.google.com/maps?q=Wardha%2C%20Maharashtra%2C%20India&t=&z=13&ie=UTF8&iwloc=&output=embed"
+                <iframe src="https://maps.google.com/maps?q={{ rawurlencode($this->contact['address'] ?? 'Mira Road East, Mumbai 401107') }}&t=&z=13&ie=UTF8&iwloc=&output=embed"
                         width="100%"
                         height="420"
                         style="border:0;"

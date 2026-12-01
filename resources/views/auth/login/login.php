@@ -10,10 +10,10 @@ use Livewire\Component;
 new #[Layout('layouts::auth')] class extends Component
 {
     #[Validate('required|email')]
-    public string $email = 'admin@navudyam.org';
+    public string $email = '';
 
     #[Validate('required')]
-    public string $password = 'password';
+    public string $password = '';
 
     public bool $remember = false;
 

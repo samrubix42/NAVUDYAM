@@ -16,22 +16,6 @@
             </p>
         </div>
 
-        <!-- Pre-filled Credentials Info Box -->
-        <div class="mb-5 p-3 rounded-xl bg-amber-50/70 border border-amber-200/60 text-xs text-slate-700 flex items-center justify-between">
-            <div class="space-y-0.5">
-                <div class="flex items-center gap-1.5">
-                    <span class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span>
-                    <span class="font-bold text-navy-950 text-xs">Pre-filled Admin Login</span>
-                </div>
-                <p class="text-[11px] text-slate-500 font-mono">admin@navudyam.org &bull; password</p>
-            </div>
-            <button type="button" 
-                    wire:click="$set('email', 'admin@navudyam.org'); $set('password', 'password')"
-                    class="px-2.5 py-1 text-[11px] font-semibold rounded-md bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 shadow-2xs transition-colors cursor-pointer">
-                Re-fill
-            </button>
-        </div>
-
         <!-- Validation Errors Callout -->
         @if ($errors->any())
             <div class="mb-5 p-3 rounded-lg bg-red-50 border border-red-200/70 text-red-700 text-xs flex items-start gap-2">
@@ -57,7 +41,7 @@
                        id="email" 
                        required 
                        autofocus
-                       placeholder="admin@navudyam.org" 
+                       placeholder="you@example.com" 
                        class="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-slate-900 focus:ring-1 focus:ring-slate-900 transition-all shadow-2xs @error('email') border-red-500 focus:border-red-500 focus:ring-red-500 @enderror" />
             </div>
 

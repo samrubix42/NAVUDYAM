@@ -1,6 +1,8 @@
 <?php
 
 use App\Models\Contact;
+use App\Models\Setting;
+use Livewire\Attributes\Computed;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
 use Livewire\Component;
@@ -18,6 +20,17 @@ return new #[Layout('layouts::app')] #[Title('Contact Us | NAVUDYAM Foundation')
     public string $message = '';
 
     public bool $submitted = false;
+
+    /**
+     * Public contact details managed from the admin settings page.
+     *
+     * @return array<string, ?string>
+     */
+    #[Computed]
+    public function contact(): array
+    {
+        return Setting::contactDetails();
+    }
 
     /**
      * Submit Contact Inquiry

@@ -14,10 +14,10 @@ class SettingSeeder extends Seeder
     {
         $settings = [
             'project_name' => 'NAVUDYAM Foundation',
-            'address' => 'Wardha, Maharashtra, India',
+            'address' => 'Mira Road East, Mumbai 401107',
             'phone' => '+91 712 255 0192',
             'whatsapp' => '+91 712 255 0192',
-            'email' => 'contact@navudyam.org',
+            'email' => 'connect@navyudam.com',
             'facebook' => 'https://facebook.com/navudyam',
             'instagram' => 'https://instagram.com/navudyam',
             'linkedin' => 'https://linkedin.com/company/navudyam',

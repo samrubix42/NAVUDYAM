@@ -1,3 +1,5 @@
+@php($contact = \App\Models\Setting::contactDetails())
+
 <header x-data="{ mobileMenuOpen: false, scrolled: false }" 
         x-init="window.addEventListener('scroll', () => { scrolled = window.scrollY > 20 })" 
         class="sticky top-0 z-50 transition-all duration-300 w-full"
@@ -8,15 +10,23 @@
         <div class="max-w-7xl mx-auto flex items-center justify-between gap-2.5">
             <!-- Left: Direct Contact Information & Positioning -->
             <div class="flex items-center flex-wrap justify-center sm:justify-start gap-3 sm:gap-4 text-slate-300">
-                <a href="tel:+917122550192" class="inline-flex items-center gap-1.5 hover:text-logo-yellow transition-colors">
-                    <i class="ri-phone-line text-logo-yellow shrink-0 text-sm"></i>
-                    <span>+91 712 255 0192</span>
-                </a>
-                <span class="text-navy-800">|</span>
-                <a href="mailto:contact@navudyam.org" class="inline-flex items-center gap-1.5 hover:text-logo-yellow transition-colors">
-                    <i class="ri-mail-line text-logo-yellow shrink-0 text-sm"></i>
-                    <span>contact@navudyam.org</span>
-                </a>
+                {{-- Phone number hidden for now
+                @if ($contact['phone'])
+                    <a href="{{ $contact['phone_href'] }}" class="inline-flex items-center gap-1.5 hover:text-logo-yellow transition-colors">
+                        <i class="ri-phone-line text-logo-yellow shrink-0 text-sm"></i>
+                        <span>{{ $contact['phone'] }}</span>
+                    </a>
+                @endif
+                @if ($contact['phone'] && $contact['email'])
+                    <span class="text-navy-800">|</span>
+                @endif
+                --}}
+                @if ($contact['email'])
+                    <a href="mailto:{{ $contact['email'] }}" class="inline-flex items-center gap-1.5 hover:text-logo-yellow transition-colors">
+                        <i class="ri-mail-line text-logo-yellow shrink-0 text-sm"></i>
+                        <span>{{ $contact['email'] }}</span>
+                    </a>
+                @endif
             
             </div>
 

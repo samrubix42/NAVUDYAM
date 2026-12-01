@@ -1,3 +1,5 @@
+@php($contact = \App\Models\Setting::contactDetails())
+
 <footer class="bg-navy-950 text-slate-400 py-12 sm:py-16 border-t border-navy-900">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
@@ -25,18 +27,18 @@
                 </div>
 
                 <div class="pt-2 flex items-center gap-2 text-slate-400">
-                    <a href="#" class="w-8 h-8 rounded-full bg-navy-900 hover:bg-amber-400 hover:text-navy-950 flex items-center justify-center transition-colors" aria-label="LinkedIn">
-                        <i class="ri-linkedin-fill text-sm"></i>
-                    </a>
-                    <a href="#" class="w-8 h-8 rounded-full bg-navy-900 hover:bg-amber-400 hover:text-navy-950 flex items-center justify-center transition-colors" aria-label="Twitter X">
-                        <i class="ri-twitter-x-line text-sm"></i>
-                    </a>
-                    <a href="#" class="w-8 h-8 rounded-full bg-navy-900 hover:bg-amber-400 hover:text-navy-950 flex items-center justify-center transition-colors" aria-label="Facebook">
-                        <i class="ri-facebook-fill text-sm"></i>
-                    </a>
-                    <a href="#" class="w-8 h-8 rounded-full bg-navy-900 hover:bg-amber-400 hover:text-navy-950 flex items-center justify-center transition-colors" aria-label="YouTube">
-                        <i class="ri-youtube-line text-sm"></i>
-                    </a>
+                    @foreach ([
+                        'linkedin' => ['LinkedIn', 'ri-linkedin-fill'],
+                        'facebook' => ['Facebook', 'ri-facebook-fill'],
+                        'instagram' => ['Instagram', 'ri-instagram-line'],
+                        // 'whatsapp_href' => ['WhatsApp', 'ri-whatsapp-line'], // Phone number hidden for now
+                    ] as $key => [$label, $icon])
+                        @if ($contact[$key])
+                            <a href="{{ $contact[$key] }}" target="_blank" rel="noopener" class="w-8 h-8 rounded-full bg-navy-900 hover:bg-amber-400 hover:text-navy-950 flex items-center justify-center transition-colors" aria-label="{{ $label }}">
+                                <i class="{{ $icon }} text-sm"></i>
+                            </a>
+                        @endif
+                    @endforeach
                 </div>
             </div>
 
@@ -76,22 +78,30 @@
                     Have questions about our initiatives, want to mentor, or wish to collaborate? We welcome everyone who believes in learning and growing together.
                 </p>
                 <div class="space-y-2.5 text-xs sm:text-sm">
-                    <div class="flex items-center gap-2.5 text-slate-300">
-                        <i class="ri-mail-line text-amber-400 text-base shrink-0"></i>
-                        <a href="mailto:contact@navudyam.org" class="hover:text-amber-400 transition-colors">
-                            contact@navudyam.org
-                        </a>
-                    </div>
-                    <div class="flex items-center gap-2.5 text-slate-300">
-                        <i class="ri-phone-line text-amber-400 text-base shrink-0"></i>
-                        <a href="tel:+917122550192" class="hover:text-amber-400 transition-colors">
-                            +91 712 255 0192
-                        </a>
-                    </div>
-                    <div class="flex items-center gap-2.5 text-slate-400">
-                        <i class="ri-map-pin-2-line text-amber-400 text-base shrink-0"></i>
-                        <span>Wardha, Maharashtra, India</span>
-                    </div>
+                    @if ($contact['email'])
+                        <div class="flex items-center gap-2.5 text-slate-300">
+                            <i class="ri-mail-line text-amber-400 text-base shrink-0"></i>
+                            <a href="mailto:{{ $contact['email'] }}" class="hover:text-amber-400 transition-colors">
+                                {{ $contact['email'] }}
+                            </a>
+                        </div>
+                    @endif
+                    {{-- Phone number hidden for now
+                    @if ($contact['phone'])
+                        <div class="flex items-center gap-2.5 text-slate-300">
+                            <i class="ri-phone-line text-amber-400 text-base shrink-0"></i>
+                            <a href="{{ $contact['phone_href'] }}" class="hover:text-amber-400 transition-colors">
+                                {{ $contact['phone'] }}
+                            </a>
+                        </div>
+                    @endif
+                    --}}
+                    @if ($contact['address'])
+                        <div class="flex items-center gap-2.5 text-slate-400">
+                            <i class="ri-map-pin-2-line text-amber-400 text-base shrink-0"></i>
+                            <span>{{ $contact['address'] }}</span>
+                        </div>
+                    @endif
                 </div>
                 <div>
                     <button @click="$dispatch('open-inquiry-modal')" 

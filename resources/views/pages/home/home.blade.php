@@ -466,9 +466,10 @@
                 
                 <!-- Left Visual -->
                 <div class="lg:col-span-5">
-                    <img src="{{ asset('images/Picture3.jpg') }}" 
-                         alt="Friendships, learning and community at Jawahar Navodaya Vidyalaya Gyanpur" 
-                         class="w-full h-80 sm:h-96 lg:h-[480px] object-cover rounded-3xl shadow-sm border border-amber-100/60" />
+                    <img src="{{ asset('images/IMG-20261201-WA0015.jpg') }}"
+                         alt="NAVUDYAM founding friends together — friendships that began at Jawahar Navodaya Vidyalaya, Gyanpur"
+                         loading="lazy"
+                         class="w-full h-80 sm:h-96 lg:h-[480px] object-cover object-top rounded-3xl shadow-sm border border-amber-100/60" />
                 </div>
 
                 <!-- Right Narrative -->

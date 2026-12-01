@@ -30,8 +30,9 @@
 
                 <!-- Left Visual -->
                 <div class="lg:col-span-5">
-                    <img src="{{ asset('images/Picture2.jpg') }}"
-                         alt="Friendships, alumni gathering and address at Jawahar Navodaya Vidyalaya Gyanpur"
+                    <img src="{{ asset('images/IMG-20261201-WA0015.jpg') }}"
+                         alt="NAVUDYAM founding friends together — friendships that began at Jawahar Navodaya Vidyalaya, Gyanpur"
+                         loading="lazy"
                          class="w-full h-80 sm:h-96 lg:h-[480px] object-cover object-top rounded-3xl shadow-sm border border-amber-100/60" />
                 </div>
 
